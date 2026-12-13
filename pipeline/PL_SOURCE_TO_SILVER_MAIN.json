@@ -99,7 +99,7 @@
 									{
 										"type": "Query",
 										"text": {
-											"value": "INSERT INTO ctrl.audit_log(adf_run_id, table_id, stage, status, start_time)\nVALUES('a1',@{item().table_id},'SOURCE_TO_SILVER', 'IN_PROGRESS',SYSUTCDATETIME());",
+											"value": "INSERT INTO ctrl.audit_log(adf_run_id, table_id, stage, status, start_time)\nVALUES('@{item().adf_run_id}',@{item().table_id},'SOURCE_TO_SILVER', 'IN_PROGRESS',SYSUTCDATETIME());",
 											"type": "Expression"
 										}
 									}
@@ -110,7 +110,14 @@
 						{
 							"name": "Update Failed Status",
 							"type": "Script",
-							"dependsOn": [],
+							"dependsOn": [
+								{
+									"activity": "Ingest from Source to Silver",
+									"dependencyConditions": [
+										"Failed"
+									]
+								}
+							],
 							"policy": {
 								"timeout": "0.12:00:00",
 								"retry": 0,
@@ -128,7 +135,7 @@
 									{
 										"type": "Query",
 										"text": {
-											"value": "INSERT INTO ctrl.audit_log(adf_run_id, table_id, stage, status, start_time)\nVALUES('a1',@{item().table_id},'SOURCE_TO_SILVER', 'IN_PROGRESS',SYSUTCDATETIME());",
+											"value": "UPDATE ctrl.audit_log\nSET status = 'FAILED', end_time = SYSUTCDATETIME()\nWHERE adf_run_id = '@{pipeline().parameters.adf_run_id}'  AND table_id = @{item().table_id}",
 											"type": "Expression"
 										}
 									}
@@ -144,6 +151,10 @@
 			"source_system": {
 				"type": "string",
 				"defaultValue": "neon_postgres"
+			},
+			"adf_run_id": {
+				"type": "string",
+				"defaultValue": "a2"
 			}
 		},
 		"variables": {
