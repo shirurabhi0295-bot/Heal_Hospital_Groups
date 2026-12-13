@@ -142,7 +142,21 @@
 				},
 				"userProperties": [],
 				"typeProperties": {
-					"notebookPath": "/Users/abhishekbs1995@outlook.com/Heal-Hospitals/1.Landing_to_Bronze"
+					"notebookPath": "/Users/abhishekbs1995@outlook.com/Heal-Hospitals/1.Landing_to_Bronze",
+					"baseParameters": {
+						"source_system": {
+							"value": "@activity('Read Table Details').output.firstRow.source_system",
+							"type": "Expression"
+						},
+						"table_name": {
+							"value": "@activity('Read Table Details').output.firstRow.bronze_table_name",
+							"type": "Expression"
+						},
+						"landing_timestamp": {
+							"value": "@variables('start_time')",
+							"type": "Expression"
+						}
+					}
 				},
 				"linkedServiceName": {
 					"referenceName": "LS_AzureDatabricks",
@@ -169,7 +183,17 @@
 				},
 				"userProperties": [],
 				"typeProperties": {
-					"notebookPath": "/Users/abhishekbs1995@outlook.com/Heal-Hospitals/2.Bronze_to_Silver"
+					"notebookPath": "/Users/abhishekbs1995@outlook.com/Heal-Hospitals/2.Bronze_to_Silver",
+					"baseParameters": {
+						"table_name": {
+							"value": "@activity('Read Table Details').output.firstRow.silver_table_name",
+							"type": "Expression"
+						},
+						"landing_timestamp": {
+							"value": "@variables('start_time')",
+							"type": "Expression"
+						}
+					}
 				},
 				"linkedServiceName": {
 					"referenceName": "LS_AzureDatabricks",

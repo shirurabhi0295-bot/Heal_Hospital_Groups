@@ -47,7 +47,21 @@
 					"items": {
 						"value": "@activity('Read Source Table List').output.value",
 						"type": "Expression"
-					}
+					},
+					"activities": [
+						{
+							"name": "Source to Silver",
+							"type": "ExecutePipeline",
+							"dependsOn": [],
+							"policy": {
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"waitOnCompletion": true
+							}
+						}
+					]
 				}
 			}
 		],
