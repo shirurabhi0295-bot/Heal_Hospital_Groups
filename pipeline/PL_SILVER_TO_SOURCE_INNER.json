@@ -164,7 +164,7 @@
 				}
 			},
 			{
-				"name": "bronze to landing",
+				"name": "Bronze to Silver",
 				"type": "DatabricksNotebook",
 				"dependsOn": [
 					{
@@ -201,11 +201,11 @@
 				}
 			},
 			{
-				"name": "Update Failed Status",
+				"name": "Update SUCCESS Status",
 				"type": "Script",
 				"dependsOn": [
 					{
-						"activity": "bronze to landing",
+						"activity": "Bronze to Silver",
 						"dependencyConditions": [
 							"Completed"
 						]
@@ -228,7 +228,7 @@
 						{
 							"type": "Query",
 							"text": {
-								"value": "UPDATE ctrl.audit_log\nSET status = 'FAILED', end_time = SYSUTCDATETIME()\nWHERE adf_run_id = '@{pipeline().parameters.adf_run_id}'  AND table_id = @{item().table_id}",
+								"value": "UPDATE ctrl.audit_log\nSET status = 'SUCCESS', end_time = SYSUTCDATETIME(), records_written = @{activity('Bronze to Silver').output.runOutput}\nWHERE adf_run_id = '@{pipeline().parameters.adf_run_id}'  AND table_id = @{pipeline().parameters.table_id};",
 								"type": "Expression"
 							}
 						}
